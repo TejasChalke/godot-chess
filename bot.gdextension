@@ -1,0 +1,10 @@
+[configuration]
+
+entry_symbol = "bot_library_init"
+compatibility_minimum = "4.1"
+reloadable = true
+
+[libraries]
+
+windows.debug.x86_64 = "res://cpp/bin/bot.windows.template_release.x86_64.dll"
+windows.release.x86_64 = "res://cpp/bin/bot.windows.template_release.x86_64.dll"

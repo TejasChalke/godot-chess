@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3 uid="uid://l7d5v2uu4rgs"]
+
+[ext_resource type="Script" uid="uid://bom5xuu5iamjq" path="res://scripts/square.gd" id="1_qmd2u"]
+
+[node name="square" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_qmd2u")
+move_indicator_color = Color(0, 0.7294118, 0, 0.65882355)
+attack_indicator_color = Color(0.7019608, 0, 0, 0.64705884)
+
+[node name="square_color" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+
+[node name="piece" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="highlight" type="ColorRect" parent="."]
+visible = false
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+color = Color(0, 0.74509805, 0, 0.49803922)
+
+[node name="click_area" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://dv16bier6dpn8"]
+
+[ext_resource type="Script" uid="uid://bguoolf8xfjb0" path="res://scripts/board.gd" id="1_bw3vb"]
+
+[node name="board" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+script = ExtResource("1_bw3vb")
+color_dark = Color(0.4627451, 0.5882353, 0.3372549, 1)
+color_light = Color(0.93333334, 0.93333334, 0.8235294, 1)

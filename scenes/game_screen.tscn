@@ -1,0 +1,195 @@
+[gd_scene load_steps=11 format=3 uid="uid://c1nlts1ch32jw"]
+
+[ext_resource type="Script" uid="uid://blwl84lo0hd57" path="res://scripts/menu.gd" id="1_3uriw"]
+[ext_resource type="Script" uid="uid://ca10cyi8khvka" path="res://scripts/game_manager.gd" id="1_85ytm"]
+[ext_resource type="Script" uid="uid://cf18ucfqeplel" path="res://scripts/result_screen.gd" id="3_3uriw"]
+[ext_resource type="Texture2D" uid="uid://b468laa1sxvn" path="res://sprites/piece10.png" id="4_dthvl"]
+[ext_resource type="Script" uid="uid://b3jjgvgi1bt1c" path="res://scripts/piece_selector.gd" id="4_r01d7"]
+[ext_resource type="Texture2D" uid="uid://j338trqqb65e" path="res://sprites/piece12.png" id="5_r01d7"]
+[ext_resource type="Texture2D" uid="uid://dgyi25n62ykef" path="res://sprites/piece13.png" id="6_vnpv3"]
+[ext_resource type="Texture2D" uid="uid://bqlw0ce34b1os" path="res://sprites/piece14.png" id="7_4m8lb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3uriw"]
+font_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1urxi"]
+bg_color = Color(0, 18.892157, 0, 1)
+
+[node name="game_screen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Menu" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+script = ExtResource("1_3uriw")
+
+[node name="FenInput" type="LineEdit" parent="MarginContainer/HBoxContainer/Menu"]
+layout_mode = 2
+placeholder_text = "Enter Fen (optional)"
+
+[node name="PlayAsWhite" type="Button" parent="MarginContainer/HBoxContainer/Menu"]
+layout_mode = 2
+text = "Play as White"
+
+[node name="PlayAsBlack" type="Button" parent="MarginContainer/HBoxContainer/Menu"]
+layout_mode = 2
+text = "Play as Black"
+
+[node name="BotSimulation" type="Button" parent="MarginContainer/HBoxContainer/Menu"]
+layout_mode = 2
+text = "Bot Simulation"
+
+[node name="FlipBoard" type="Button" parent="MarginContainer/HBoxContainer/Menu"]
+layout_mode = 2
+text = "Flip Board"
+
+[node name="GameManager" type="CenterContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("1_85ytm")
+
+[node name="ResultPanel" type="Panel" parent="MarginContainer/HBoxContainer/GameManager"]
+visible = false
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+
+[node name="ResultScreen" type="VBoxContainer" parent="MarginContainer/HBoxContainer/GameManager/ResultPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -51.5
+offset_top = -25.0
+offset_right = 51.5
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_3uriw")
+
+[node name="Title" type="Label" parent="MarginContainer/HBoxContainer/GameManager/ResultPanel/ResultScreen"]
+layout_mode = 2
+text = "Match Over"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Result" type="Label" parent="MarginContainer/HBoxContainer/GameManager/ResultPanel/ResultScreen"]
+layout_mode = 2
+text = "Match Result"
+label_settings = SubResource("LabelSettings_3uriw")
+
+[node name="PieceSelectionPanel" type="Panel" parent="MarginContainer/HBoxContainer/GameManager"]
+custom_minimum_size = Vector2(256, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1urxi")
+script = ExtResource("4_r01d7")
+
+[node name="WhitePieceContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/GameManager/PieceSelectionPanel"]
+custom_minimum_size = Vector2(256, 64)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 0
+
+[node name="Queen" type="Control" parent="MarginContainer/HBoxContainer/GameManager/PieceSelectionPanel/WhitePieceContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="QueenImage" type="TextureRect" parent="MarginContainer/HBoxContainer/GameManager/PieceSelectionPanel/WhitePieceContainer/Queen"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("4_dthvl")
+
+[node name="QueenSelector" type="Button" parent="MarginContainer/HBoxContainer/GameManager/PieceSelectionPanel/WhitePieceContainer/Queen"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Rook" type="Control" parent="MarginContainer/HBoxContainer/GameManager/PieceSelectionPanel/WhitePieceContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="RookImage" type="TextureRect" parent="MarginContainer/HBoxContainer/GameManager/PieceSelectionPanel/WhitePieceContainer/Rook"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("5_r01d7")
+
+[node name="RookSelector" type="Button" parent="MarginContainer/HBoxContainer/GameManager/PieceSelectionPanel/WhitePieceContainer/Rook"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Bishop" type="Control" parent="MarginContainer/HBoxContainer/GameManager/PieceSelectionPanel/WhitePieceContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="BishopImage" type="TextureRect" parent="MarginContainer/HBoxContainer/GameManager/PieceSelectionPanel/WhitePieceContainer/Bishop"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("6_vnpv3")
+
+[node name="BishopSelector" type="Button" parent="MarginContainer/HBoxContainer/GameManager/PieceSelectionPanel/WhitePieceContainer/Bishop"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Knight" type="Control" parent="MarginContainer/HBoxContainer/GameManager/PieceSelectionPanel/WhitePieceContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="KnightImage" type="TextureRect" parent="MarginContainer/HBoxContainer/GameManager/PieceSelectionPanel/WhitePieceContainer/Knight"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("7_4m8lb")
+
+[node name="KnightSelector" type="Button" parent="MarginContainer/HBoxContainer/GameManager/PieceSelectionPanel/WhitePieceContainer/Knight"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Moves" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/Moves"]
+layout_mode = 2
+text = "Test Moves"
+
+[node name="Copy" type="Button" parent="MarginContainer/HBoxContainer/Moves"]
+layout_mode = 2
+text = "Copy Moves"
